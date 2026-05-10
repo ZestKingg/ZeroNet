@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Net | IT Services & Software Engineering</title>
+    <meta name="description" content="Zero Net - Partner IT Services & Software Engineering untuk infrastruktur jaringan, server, dan solusi teknologi enterprise.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#0a0e17',
+                        'bg-secondary': '#111827',
+                        fg: '#e8eaed',
+                        muted: '#6b7280',
+                        accent: '#00d4ff',
+                        'accent-dim': '#0891b2',
+                        card: 'rgba(17, 24, 39, 0.7)',
+                        border: 'rgba(0, 212, 255, 0.15)',
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="grid-bg min-h-screen">
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-bg/80 border-b border-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-accent-dim flex items-center justify-center animate-pulse-glow">
+                        <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-xl md:text-2xl text-fg group-hover:text-accent transition-colors">Zero Net</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-muted hover:text-fg transition-colors font-medium">Tentang</a>
+                    <a href="#services" class="nav-link text-muted hover:text-fg transition-colors font-medium">Layanan</a>
+                    <a href="#process" class="nav-link text-muted hover:text-fg transition-colors font-medium">Alur Kerja</a>
+                    <a href="#contact" class="btn-primary px-5 py-2.5 rounded-lg font-semibold text-bg">
+                        <span>Konsultasi Gratis</span>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-muted hover:text-fg transition-colors" aria-label="Toggle menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-bg-secondary/95 backdrop-blur-xl border-t border-border">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#about" class="block py-2 text-muted hover:text-accent transition-colors font-medium">Tentang</a>
+                <a href="#services" class="block py-2 text-muted hover:text-accent transition-colors font-medium">Layanan</a>
+                <a href="#process" class="block py-2 text-muted hover:text-accent transition-colors font-medium">Alur Kerja</a>
+                <a href="#contact" class="block btn-primary px-5 py-3 rounded-lg font-semibold text-bg text-center mt-4">
+                    <span>Konsultasi Gratis</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        
+        <!-- Background Orbs -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                
+                <!-- Hero Content -->
+                <div class="text-center lg:text-left">
+                    
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6 animate-fade-in-up">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        <span class="text-sm text-accent font-medium">IT Services & Engineering</span>
+                    </div>
+                    
+                    <!-- Headline -->
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6 animate-fade-in-up delay-100">
+                        Engineering Your<br>
+                        <span class="text-accent glow-text">Digital Foundation</span>
+                    </h1>
+                    
+                    <!-- Subheadline -->
+                    <p class="text-lg sm:text-xl text-muted max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed animate-fade-in-up delay-200">
+                        Kami bukan sekadar teknisi biasa. Zero Net adalah partner <strong class="text-fg">software engineer</strong> yang merancang ekosistem IT terintegrasi — dari infrastruktur hingga solusi enterprise.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up delay-300">
+                        <a href="#contact" class="btn-primary px-8 py-4 rounded-xl font-semibold text-bg text-lg">
+                            <span class="flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                </svg>
+                                Konsultasi IT Gratis
+                            </span>
+                        </a>
+                        <a href="#services" class="btn-outline px-8 py-4 rounded-xl font-semibold text-fg text-lg flex items-center justify-center gap-2">
+                            Lihat Layanan
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border animate-fade-in-up delay-400">
+                        <div>
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-accent">99.9%</div>
+                            <div class="text-sm text-muted mt-1">Uptime Rate</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-accent">150+</div>
+                            <div class="text-sm text-muted mt-1">Proyek Selesai</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-2xl sm:text-3xl text-accent">24/7</div>
+                            <div class="text-sm text-muted mt-1">Support</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual (Desktop Only) -->
+                <div class="hidden lg:block relative">
+                    <div class="relative animate-float">
+                        
+                        <!-- Terminal Card -->
+                        <div class="relative bg-card backdrop-blur-xl rounded-3xl border border-border glow-border p-8">
+                            
+                            <!-- Terminal Header -->
+                            <div class="flex items-center gap-2 mb-6">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                <span class="ml-4 text-xs text-muted font-mono">zero-net-terminal</span>
+                            </div>
+                            
+                            <!-- Terminal Output -->
+                            <div class="space-y-4 font-mono text-sm">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-accent">$</span>
+                                    <span class="text-muted">system.status()</span>
+                                </div>
+                                <div class="pl-4 space-y-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-green-400">✓</span>
+                                        <span class="text-fg">Network: <span class="text-green-400">Optimized</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-green-400">✓</span>
+                                        <span class="text-fg">Server: <span class="text-green-400">Running</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-green-400">✓</span>
+                                        <span class="text-fg">Security: <span class="text-green-400">Active</span></span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-green-400">✓</span>
+                                        <span class="text-fg">Backup: <span class="text-green-400">Synced</span></span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 pt-2">
+                                    <span class="text-accent">$</span>
+                                    <span class="text-fg">uptime: <span class="text-accent">∞</span> days</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Decorative Glows -->
+                            <div class="absolute -top-4 -right-4 w-24 h-24 bg-accent/10 rounded-full blur-2xl"></div>
+                            <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-accent-dim/10 rounded-full blur-2xl"></div>
+                        </div>
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -right-4 top-1/4 bg-gradient-to-br from-accent to-accent-dim rounded-2xl p-4 shadow-2xl shadow-accent/20">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-bg/30 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-bg font-semibold text-sm">Zero Downtime</div>
+                                    <div class="text-bg/70 text-xs">Guaranteed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden md:block">
+            <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ABOUT SECTION
+         ============================================ -->
+    <section id="about" class="py-20 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="reveal">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="inline-block text-accent font-medium text-sm tracking-wider uppercase mb-4">Tentang Kami</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-6">
+                        Lebih dari Sekadar Teknisi,<br>
+                        <span class="text-accent">Kami adalah Partner Engineer</span>
+                    </h2>
+                    <p class="text-lg text-muted leading-relaxed">
+                        Zero Net hadir sebagai solusi komprehensif bagi instansi dan bisnis yang membutuhkan infrastruktur IT yang stabil, efisien, dan siap berkembang. Kami menggabungkan keahlian technical dengan pendekatan engineering untuk membangun fondasi digital yang kokoh.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Value Cards -->
+            <div class="grid md:grid-cols-3 gap-8 reveal">
+                
+                <!-- Value 1 -->
+                <article class="bg-card backdrop-blur-xl rounded-2xl border border-border p-8 text-center hover:border-accent/30 transition-all duration-300 group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Keandalan Terjamin</h3>
+                    <p class="text-muted">Sistem kami dirancang untuk zero downtime dengan redundansi dan monitoring proaktif 24/7.</p>
+                </article>
+                
+                <!-- Value 2 -->
+                <article class="bg-card backdrop-blur-xl rounded-2xl border border-border p-8 text-center hover:border-accent/30 transition-all duration-300 group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Solusi Terukur</h3>
+                    <p class="text-muted">Setiap implementasi dirancang berdasarkan analisis kebutuhan spesifik klien untuk hasil optimal.</p>
+                </article>
+                
+                <!-- Value 3 -->
+                <article class="bg-card backdrop-blur-xl rounded-2xl border border-border p-8 text-center hover:border-accent/30 transition-all duration-300 group">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Eksekusi Cepat</h3>
+                    <p class="text-muted">Tim engineer berpengalaman memastikan proyek selesai tepat waktu tanpa mengorbankan kualitas.</p>
+                </article>
+            </div>
+            
+            <!-- Target Audience Box -->
+            <div class="mt-20 reveal">
+                <div class="bg-gradient-to-r from-accent/5 to-transparent rounded-3xl border border-border p-8 md:p-12">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl md:text-3xl mb-4">Siapa yang Kami Layani?</h3>
+                            <p class="text-muted mb-6">Kami fokus melayani institusi dan bisnis yang membutuhkan stabilitas teknologi tinggi:</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </span>
+                                    <span>Fasilitas Kesehatan & Puskesmas</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </span>
+                                    <span>Institusi Pendidikan & Sekolah</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </span>
+                                    <span>Perkantoran & Korporasi</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </span>
+                                    <span>Bisnis Lokal & UMKM</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-accent/20 rounded-3xl blur-3xl"></div>
+                                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop" alt="IT Infrastructure" class="relative rounded-2xl border border-border w-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SERVICES SECTION
+         ============================================ -->
+    <section id="services" class="py-20 md:py-32 relative bg-bg-secondary/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="reveal">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="inline-block text-accent font-medium text-sm tracking-wider uppercase mb-4">Layanan Kami</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-6">
+                        Solusi IT End-to-End<br>
+                        <span class="text-accent">untuk Bisnis Modern</span>
+                    </h2>
+                    <p class="text-lg text-muted">
+                        Dari infrastruktur dasar hingga arsitektur enterprise, kami menyediakan layanan lengkap untuk memenuhi kebutuhan teknologi Anda.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 gap-8 reveal">
+                
+                <!-- Service 1: Network -->
+                <article class="service-card rounded-2xl p-8 md:p-10">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl md:text-2xl mb-4">Infrastruktur & Manajemen Jaringan</h3>
+                    <p class="text-muted mb-6 leading-relaxed">
+                        Setup RT/RW net profesional, manajemen bandwidth skala broadband, konfigurasi router enterprise-grade (Mikrotik), dan instalasi infrastruktur jaringan yang stabil untuk operasional tanpa hambatan.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Setup Jaringan RT/RW Net
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Konfigurasi Mikrotik Enterprise
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Bandwidth Management & QoS
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Network Monitoring 24/7
+                        </li>
+                    </ul>
+                </article>
+                
+                <!-- Service 2: Server -->
+                <article class="service-card rounded-2xl p-8 md:p-10">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl md:text-2xl mb-4">Instalasi & Manajemen Server</h3>
+                    <p class="text-muted mb-6 leading-relaxed">
+                        Setup home server atau server instansi dengan implementasi containerization modern (Docker, Ubuntu), tunneling akses jarak jauh yang aman, dan perancangan arsitektur database yang scalable.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Server Setup (Ubuntu/Debian)
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Docker Containerization
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Secure Remote Access Tunneling
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Database Architecture Design
+                        </li>
+                    </ul>
+                </article>
+                
+                <!-- Service 3: Maintenance -->
+                <article class="service-card rounded-2xl p-8 md:p-10">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl md:text-2xl mb-4">Advanced Troubleshooting & Maintenance</h3>
+                    <p class="text-muted mb-6 leading-relaxed">
+                        Perawatan rutin dan penyelesaian masalah tingkat lanjut untuk memastikan zero downtime. Kami menciptakan sistem operasi yang smooth dan responsif bagi setiap klien.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Preventive Maintenance
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Advanced Diagnostics
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Performance Optimization
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Emergency Response Team
+                        </li>
+                    </ul>
+                </article>
+                
+                <!-- Service 4: Computer -->
+                <article class="service-card rounded-2xl p-8 md:p-10">
+                    <div class="service-icon w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl md:text-2xl mb-4">Instalasi & Setup Komputer</h3>
+                    <p class="text-muted mb-6 leading-relaxed">
+                        Perakitan workstation profesional, instalasi OS optimal, dan konfigurasi hardware/software untuk perkantoran agar siap pakai. Termasuk setup multi-monitor dan peripheral integration.
+                    </p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            PC Assembly & Build
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            OS Installation & Tuning
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Office Software Configuration
+                        </li>
+                        <li class="flex items-center gap-2 text-muted">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
+                            Hardware Diagnostics
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROCESS SECTION
+         ============================================ -->
+    <section id="process" class="py-20 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="reveal">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="inline-block text-accent font-medium text-sm tracking-wider uppercase mb-4">Alur Kerja</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-6">
+                        Bagaimana Kami<br>
+                        <span class="text-accent">Bekerja Bersama Anda</span>
+                    </h2>
+                    <p class="text-lg text-muted">
+                        Proses terstruktur yang memastikan setiap proyek dieksekusi dengan presisi dan transparansi penuh.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Process Steps -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+                
+                <!-- Step 1 -->
+                <div class="relative step-line">
+                    <div class="bg-card backdrop-blur-xl rounded-2xl border border-border p-6 h-full">
+                        <div class="w-12 h-12 rounded-xl bg-accent text-bg font-display font-bold text-xl flex items-center justify-center mb-4">01</div>
+                        <h3 class="font-display font-bold text-lg mb-2">Audit Sistem</h3>
+                        <p class="text-muted text-sm">Analisis mendalam terhadap infrastruktur existing, identifikasi bottleneck, dan pemetaan kebutuhan spesifik.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="relative step-line">
+                    <div class="bg-card backdrop-blur-xl rounded-2xl border border-border p-6 h-full">
+                        <div class="w-12 h-12 rounded-xl bg-accent text-bg font-display font-bold text-xl flex items-center justify-center mb-4">02</div>
+                        <h3 class="font-display font-bold text-lg mb-2">Perancangan Solusi</h3>
+                        <p class="text-muted text-sm">Desain arsitektur IT yang customized, termasuk spesifikasi hardware, software stack, dan timeline implementasi.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="relative step-line">
+                    <div class="bg-card backdrop-blur-xl rounded-2xl border border-border p-6 h-full">
+                        <div class="w-12 h-12 rounded-xl bg-accent text-bg font-display font-bold text-xl flex items-center justify-center mb-4">03</div>
+                        <h3 class="font-display font-bold text-lg mb-2">Eksekusi & Instalasi</h3>
+                        <p class="text-muted text-sm">Implementasi profesional oleh tim engineer bersertifikat dengan quality assurance di setiap tahap.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="relative">
+                    <div class="bg-card backdrop-blur-xl rounded-2xl border border-border p-6 h-full">
+                        <div class="w-12 h-12 rounded-xl bg-accent text-bg font-display font-bold text-xl flex items-center justify-center mb-4">04</div>
+                        <h3 class="font-display font-bold text-lg mb-2">Maintenance & Support</h3>
+                        <p class="text-muted text-sm">Monitoring berkelanjutan, update rutin, dan support teknis prioritas untuk menjaga performa optimal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT SECTION
+         ============================================ -->
+    <section id="contact" class="py-20 md:py-32 relative bg-bg-secondary/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="reveal">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="inline-block text-accent font-medium text-sm tracking-wider uppercase mb-4">Hubungi Kami</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl mb-6">
+                        Siap Membangun<br>
+                        <span class="text-accent">Infrastruktur IT Anda?</span>
+                    </h2>
+                    <p class="text-lg text-muted">
+                        Konsultasikan kebutuhan IT Anda secara gratis. Tim kami siap membantu menemukan solusi terbaik.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 reveal">
+                
+                <!-- Contact Form (Formspree) -->
+                <div class="bg-card backdrop-blur-xl rounded-3xl border border-border p-8 md:p-10">
+                    <form id="contactForm" 
+                          action="https://formspree.io/f/xnnnonqb" 
+                          method="POST"
+                          class="space-y-6">
+                        
+                        <!-- Name & Company -->
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">Nama Lengkap</label>
+                                <input type="text" 
+                                       id="name" 
+                                       name="name" 
+                                       required 
+                                       autocomplete="name"
+                                       class="form-input w-full px-4 py-3 rounded-xl"
+                                       placeholder="Masukkan nama Anda">
+                            </div>
+                            <div>
+                                <label for="company" class="block text-sm font-medium mb-2">Instansi/Bisnis</label>
+                                <input type="text" 
+                                       id="company" 
+                                       name="company"
+                                       autocomplete="organization"
+                                       class="form-input w-full px-4 py-3 rounded-xl"
+                                       placeholder="Nama perusahaan/sekolah">
+                            </div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" 
+                                   id="email" 
+                                   name="email" 
+                                   required 
+                                   autocomplete="email"
+                                   class="form-input w-full px-4 py-3 rounded-xl"
+                                   placeholder="email@contoh.com">
+                        </div>
+                        
+                        <!-- WhatsApp -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium mb-2">No. WhatsApp</label>
+                            <input type="tel" 
+                                   id="phone" 
+                                   name="phone"
+                                   autocomplete="tel"
+                                   class="form-input w-full px-4 py-3 rounded-xl"
+                                   placeholder="08xx xxxx xxxx">
+                        </div>
+                        
+                        <!-- Service Selection -->
+                        <div>
+                            <label for="service" class="block text-sm font-medium mb-2">Layanan yang Dibutuhkan</label>
+                            <select id="service" 
+                                    name="service"
+                                    class="form-input w-full px-4 py-3 rounded-xl bg-bg-secondary cursor-pointer">
+                                <option value="">Pilih layanan...</option>
+                                <option value="Infrastruktur & Jaringan">Infrastruktur & Jaringan</option>
+                                <option value="Server & Containerization">Server & Containerization</option>
+                                <option value="Troubleshooting & Maintenance">Troubleshooting & Maintenance</option>
+                                <option value="Setup Komputer & Workstation">Setup Komputer & Workstation</option>
+                                <option value="Konsultasi Umum">Konsultasi Umum</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Message -->
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Pesan / Detail Kebutuhan</label>
+                            <textarea id="message" 
+                                      name="message" 
+                                      rows="4"
+                                      class="form-input w-full px-4 py-3 rounded-xl resize-none"
+                                      placeholder="Jelaskan kebutuhan IT Anda..."></textarea>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" 
+                                id="submitBtn"
+                                class="btn-primary w-full py-4 rounded-xl font-semibold text-bg text-lg transition-all duration-300">
+                            <span class="flex items-center justify-center gap-2 btn-text">
+                                Kirim Pesan
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </span>
+                        </button>
+                        
+                        <!-- Feedback Message Container -->
+                        <div id="formFeedback" class="hidden"></div>
+                    </form>
+                </div>
+                
+                <!-- Contact Info Sidebar -->
+                <div class="space-y-8">
+                    
+                    <!-- WhatsApp CTA -->
+                    <a href="https://wa.me/6285156431962?text=Halo%20Zero%2C%20saya%20ingin%20konsultasi%20IT" 
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="wa-btn rounded-2xl p-8 block">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                                <svg class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-xl mb-1">Chat via WhatsApp</div>
+                                <div class="text-white/80">Respon cepat dalam hitungan menit</div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Service Area -->
+                    <div class="bg-card backdrop-blur-xl rounded-2xl border border-border p-8">
+                        <h3 class="font-display font-bold text-xl mb-4 flex items-center gap-3">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Area Layanan
+                        </h3>
+                        <p class="text-muted mb-4">Kami melayani area Jabodetabek dengan fokus utama:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium">Jakarta Selatan</span>
+                            <span class="px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium">Jakarta Timur</span>
+                            <span class="px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium">Jakarta Barat</span>
+                            <span class="px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium">Tangerang Kota</span>
+                            <span class="px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium">Tangerang Selatan</span>
+                            <span class="px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium">BSD City</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Info Cards -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-card backdrop-blur-xl rounded-xl border border-border p-6 text-center">
+                            <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-accent/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm text-muted">Jam Operasional</div>
+                            <div class="font-semibold">Senin - Minggu</div>
+                        </div>
+                        <div class="bg-card backdrop-blur-xl rounded-xl border border-border p-6 text-center">
+                            <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-accent/10 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm text-muted">Hotline</div>
+                            <div class="font-semibold">085156431962</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="py-12 border-t border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-accent-dim flex items-center justify-center">
+                        <svg class="w-6 h-6 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-bold text-xl">Zero Net</span>
+                </div>
+                <div class="text-center md:text-right text-muted text-sm">
+                    <p>&copy; 2024 Zero Net. All rights reserved.</p>
+                    <p class="mt-1">IT Services & Software Engineering</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         SUCCESS MODAL
+         ============================================ -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bg/80 backdrop-blur-sm">
+        <div class="bg-bg-secondary rounded-3xl border border-border p-8 max-w-md w-full text-center transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-green-500/10 flex items-center justify-center">
+                <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-3">Pesan Terkirim!</h3>
+            <p class="text-muted mb-6">Terima kasih telah menghubungi Zero Net. Tim kami akan merespons dalam waktu 1x24 jam kerja.</p>
+            <button onclick="closeModal()" class="btn-primary px-8 py-3 rounded-xl font-semibold text-bg">
+                <span>Tutup</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
